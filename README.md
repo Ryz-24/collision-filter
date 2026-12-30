@@ -1,2 +1,80 @@
-# collision-filter
-C++ filter that finds the Z boson in real CERN collision data
+# Mini particle-collision filter
+
+A small C++17 program that reads real two-muon collision events from CERN,
+applies cuts, calculates the invariant mass, and shows the Z boson peak near 91 GeV.
+
+This is a learning project inspired by the triggers used at CERN. It is not a real trigger.
+
+## Data
+
+`Dimuon_DoubleMu.csv` (100,000 events, 14 MB) from
+[CERN Open Data record 545](https://opendata.cern.ch/record/545).
+Download it into the `data` folder:
+
+```bash
+mkdir -p data
+curl -L -o data/Dimuon_DoubleMu.csv https://opendata.cern.ch/record/545/files/Dimuon_DoubleMu.csv
+```
+
+`data/sample.csv` holds the first 5 events, for quick tests.
+
+## Build and run
+
+Needs `g++` and `make` (on Ubuntu: `sudo apt install build-essential`).
+
+```bash
+make
+./filter                   # full CERN file
+./filter data/sample.csv   # another file
+./filter data/Dimuon_DoubleMu.csv 4   # choose the number of threads (1 to 64)
+```
+
+Each run overwrites `selected.csv`.
+
+## Formula
+
+`M = sqrt(E^2 - px^2 - py^2 - pz^2)`, where `E`, `px`, `py` and `pz` are the sums of both muons.
+
+The program first checks that two opposite 45.6 GeV muons give 91.2 GeV.
+
+## Results
+
+| Cut, in order | Events left |
+|---|---|
+| All events | 100000 |
+| 1. Opposite charge | 100000 |
+| 2. \|eta\| < 2.4 for both muons | 100000 |
+| 3. pt > 20 GeV for both muons | 5917 |
+| 4. 80 <= M < 100 GeV | 4727 |
+
+The first two cuts remove nothing because every event in this file already passes them.
+The histogram is highest between 91 and 92 GeV.
+
+Our mass is within 0.01 GeV of the file's `M` for 99,802 of the 100,000 events.
+The input values are rounded to 4 decimals, which matters most for events with a very small mass.
+
+## Threads
+
+Reading the CSV text is the slow part, so the lines are shared between threads.
+By default the program uses one thread per CPU core, at most 8.
+The selected events are the same for any number of threads.
+
+Median speed for reading + cuts, 7 runs each, on a 12-core WSL machine (it varies between runs):
+
+| Threads | Events per second |
+|---|---|
+| 1 | about 116,000 |
+| 2 | about 175,000 |
+| 4 | about 289,000 |
+| 8 | about 347,000 |
+
+## Files
+
+| File | Job |
+|---|---|
+| `Particle.hpp` | One muon |
+| `Event` | Two muons and the invariant mass |
+| `CsvReader` | Reads the CSV file, using threads |
+| `Filter` | The four cuts and their counts |
+| `Histogram` | Text histogram |
+| `main.cpp` | Runs everything, saves `selected.csv`, measures speed |

@@ -1,0 +1,9 @@
+# Built by make
+*.o
+/filter
+
+# Written by the program
+/selected.csv
+
+# Large CERN file: the README explains how to download it
+/data/Dimuon_DoubleMu.csv
