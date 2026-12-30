@@ -114,6 +114,15 @@ static void run(const std::string& path, int threads) {
     std::cout << "\nInvariant mass of the selected events\n";
     histogram.print();
 
+    // All events, before the cuts, at low mass
+    Histogram lowMass(2.0, 12.0, 50);
+    for (const Event &ev : events)
+    {
+        lowMass.fill(invariantMass(ev));
+    }
+    std::cout << "\nInvariant mass of all events, 2 to 12 GeV\n";
+    lowMass.print();
+
     // 4. Save
     writeSelected("selected.csv", selected);
     std::cout << "\nSaved " << selected.size() << " events to selected.csv\n";
