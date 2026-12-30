@@ -1,6 +1,7 @@
 # Built by make
 *.o
 /filter
+/run_tests
 
 # Written by the program
 /selected.csv
