@@ -50,8 +50,12 @@ The program first checks that two opposite 45.6 GeV muons give 91.2 GeV.
 The first two cuts remove nothing because every event in this file already passes them.
 The histogram is highest between 91 and 92 GeV.
 
+A second histogram shows all events from 2 to 12 GeV, before the cuts. It has clear peaks at
+3.0-3.2 GeV (J/psi) and 9.4-9.6 GeV (Upsilon), and a small bump at 3.6-3.8 GeV, where the psi(2S) is expected.
+
 Our mass is within 0.01 GeV of the file's `M` for 99,802 of the 100,000 events.
-The input values are rounded to 4 decimals, which matters most for events with a very small mass.
+The input values are rounded to 4 decimals. This matters most when the energy is huge compared
+with the mass, because M comes from subtracting two very large, almost equal numbers.
 
 ## Threads
 
