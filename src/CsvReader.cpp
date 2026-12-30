@@ -36,6 +36,18 @@ static double toDouble(const std::string &text)
     return value;
 }
 
+// Same as toDouble, but for whole numbers.
+static int toInt(const std::string &text)
+{
+    std::size_t used = 0;
+    int value = std::stoi(text, &used);
+    if (used != text.size())
+    {
+        throw std::invalid_argument("Invalid integer: " + text);
+    }
+    return value;
+}
+
 // Reads one muon. "first" is the column number of its E.
 static Particle readMuon(const std::vector<std::string> &col, std::size_t first)
 {
@@ -47,7 +59,7 @@ static Particle readMuon(const std::vector<std::string> &col, std::size_t first)
     mu.pt = toDouble(col[first + 4]);
     mu.eta = toDouble(col[first + 5]);
     mu.phi = toDouble(col[first + 6]);
-    mu.Q = std::stoi(col[first + 7]);
+    mu.Q = toInt(col[first + 7]);
     return mu;
 }
 
