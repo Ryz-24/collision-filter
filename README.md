@@ -70,6 +70,13 @@ Median speed for reading + cuts, 7 runs each, on a 12-core WSL machine (it varie
 
 ## Files
 
+```
+src/       the .cpp files (the code)
+include/   the .hpp files (the declarations)
+data/      sample.csv, broken.csv (lines with invalid numbers), and the CERN file you download
+Makefile   builds the program
+```
+
 | File | Job |
 |---|---|
 | `Particle.hpp` | One muon |

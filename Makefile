@@ -1,7 +1,7 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -O2 -pthread -Wall -Wextra -Werror
-SRC = main.cpp Event.cpp CsvReader.cpp Filter.cpp Histogram.cpp
-HDR = Particle.hpp Event.hpp CsvReader.hpp Filter.hpp Histogram.hpp
+CXXFLAGS = -std=c++17 -O2 -pthread -Wall -Wextra -Werror -Iinclude
+SRC = src/main.cpp src/Event.cpp src/CsvReader.cpp src/Filter.cpp src/Histogram.cpp
+HDR = include/Particle.hpp include/Event.hpp include/CsvReader.hpp include/Filter.hpp include/Histogram.hpp
 OBJ = $(SRC:.cpp=.o)
 
 filter: $(OBJ)
