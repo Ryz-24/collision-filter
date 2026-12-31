@@ -1,6 +1,7 @@
 #pragma once
 
-struct Particle {
+struct Particle
+{
     double E = 0.0;
     double px = 0.0;
     double py = 0.0;

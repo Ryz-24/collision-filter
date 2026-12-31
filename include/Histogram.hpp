@@ -3,7 +3,8 @@
 #include <vector>
 
 // Counts values in equal bins between low and high.
-class Histogram {
+class Histogram
+{
 public:
     Histogram(double low, double high, int bins);
 
