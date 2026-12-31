@@ -31,6 +31,14 @@ make
 
 Each run overwrites `selected.csv`.
 
+## Tests
+
+```bash
+make test
+```
+
+This checks the mass formula, the limits of each cut, and that broken CSV lines are rejected.
+
 ## Formula
 
 `M = sqrt(E^2 - px^2 - py^2 - pz^2)`, where `E`, `px`, `py` and `pz` are the sums of both muons.
@@ -78,7 +86,8 @@ Median speed for reading + cuts, 7 runs each, on a 12-core WSL machine (it varie
 src/       the .cpp files (the code)
 include/   the .hpp files (the declarations)
 data/      sample.csv, broken.csv (lines with invalid numbers), and the CERN file you download
-Makefile   builds the program
+tests/     tests.cpp, run by make test
+Makefile   builds the program and the tests
 ```
 
 | File | Job |
@@ -89,3 +98,9 @@ Makefile   builds the program
 | `Filter` | The four cuts and their counts |
 | `Histogram` | Text histogram |
 | `main.cpp` | Runs everything, saves `selected.csv`, measures speed |
+| `tests.cpp` | Tests the mass formula, the cuts and the CSV reader |
+
+## Credits
+
+Built with help from Claude, an AI assistant, which wrote much of the code.
+Data: CMS collaboration, CERN Open Data Portal.
