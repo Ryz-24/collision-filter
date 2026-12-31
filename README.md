@@ -107,5 +107,5 @@ Makefile   builds the program and the tests
 
 ## Credits
 
-Built with help from Claude, an AI assistant, which wrote much of the code.
+Built with help from Claude, an AI assistant.
 Data: CMS collaboration, CERN Open Data Portal.
