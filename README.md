@@ -71,18 +71,19 @@ Turning the CSV text into numbers takes much longer than the cuts, so the lines 
 By default the program uses one thread per CPU core, at most 8.
 The selected events are the same for any number of threads.
 
-Median speed for reading + cuts, 7 runs each, on a computer with 12 CPU threads using WSL, with the project
-in a Windows folder (`/mnt/c`). It varies between runs and computers:
+Median speed for reading + cuts in events per second, 7 runs each, on a computer with 12 CPU threads
+using WSL. It varies between runs and computers:
 
-| Threads | Events per second |
-|---|---|
-| 1 | about 99,000 |
-| 2 | about 131,000 |
-| 4 | about 133,000 |
-| 8 | about 144,000 |
+| Threads | Project in the Linux folder (`~`) | Project in a Windows folder (`/mnt/c`) |
+|---|---|---|
+| 1 | about 215,000 | about 99,000 |
+| 2 | about 373,000 | about 131,000 |
+| 4 | about 546,000 | about 133,000 |
+| 8 | about 659,000 | about 144,000 |
 
-8 threads are only about 1.5 times faster than 1, because the threads share only the parsing.
-Reading the lines from the file, joining the results and applying the cuts still use one thread.
+With 8 threads the program is about 3.1 times faster than with 1 in the Linux folder, but only
+about 1.5 times faster in the Windows folder. The threads share only the parsing. One thread still
+reads the lines from the file, and that is much slower when WSL reads from a Windows folder.
 
 ## Files
 
